@@ -112,7 +112,7 @@ def main(duration_seconds: float):
     persons = (
         persons_raw.select(F.from_json(F.col("value").cast("string"), PERSON_SCHEMA).alias("p"))
         .select("p.*")
-        .filter(F.col("state").isin(STATES))
+        .filter(F.col("state").isin(*STATES))
         .withColumn("event_time", (F.col("date_time") / 1000).cast("timestamp"))
         .withWatermark("event_time", WATERMARK_DELAY)
     )
