@@ -59,14 +59,18 @@ class ThroughputListener(StreamingQueryListener):
         total_rows = sum(b.numInputRows for b in self.batches)
         rates = [b.inputRowsPerSecond for b in self.batches if b.inputRowsPerSecond > 0]
         avg_rate = sum(rates) / len(rates) if rates else 0.0
+        processed_rates = [b.processedRowsPerSecond for b in self.batches if b.processedRowsPerSecond > 0]
+        avg_processed_rate = sum(processed_rates) / len(processed_rates) if processed_rates else 0.0
         print("---- throughput summary ----")
         print(f"batches observed: {len(self.batches)}")
         print(f"total input rows: {total_rows}")
         print(f"average input rate: {avg_rate:.1f} rows/sec")
+        print(f"average processed rate: {avg_processed_rate:.1f} rows/sec")
         return {
             "batches_observed": len(self.batches),
             "total_input_rows": total_rows,
             "average_input_rate_rows_per_sec": round(avg_rate, 1),
+            "average_processed_rate_rows_per_sec": round(avg_processed_rate, 1),
         }
 
 
