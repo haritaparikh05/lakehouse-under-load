@@ -1,0 +1,9 @@
+{
+  "sink": "delta",
+  "run_started_utc": "2026-12-01T00:48:19.103255+00:00",
+  "duration_seconds": 90.0,
+  "batches_observed": 9,
+  "total_input_rows": 14217,
+  "average_input_rate_rows_per_sec": 177.7,
+  "average_processed_rate_rows_per_sec": 1986.9
+}
