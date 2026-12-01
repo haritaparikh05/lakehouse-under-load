@@ -87,7 +87,7 @@ class ThroughputListener(StreamingQueryListener):
         }
 
 
-def main(duration_seconds: float):
+def main(duration_seconds: float, trigger_seconds: float):
     run_started = datetime.now(timezone.utc)
     spark = get_spark_session("sink-iceberg")
 
@@ -129,7 +129,7 @@ def main(duration_seconds: float):
         .outputMode("append")
         .option("checkpointLocation", CHECKPOINT_PATH)
         .option("fanout-enabled", "true")
-        .trigger(processingTime="60 seconds")
+        .trigger(processingTime=f"{trigger_seconds:.0f} seconds")
         .toTable(TABLE_NAME)
     )
 
@@ -159,5 +159,6 @@ def main(duration_seconds: float):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--duration", type=float, default=180.0)
+    parser.add_argument("--trigger-seconds", type=float, default=60.0)
     args = parser.parse_args()
-    main(args.duration)
+    main(args.duration, args.trigger_seconds)
