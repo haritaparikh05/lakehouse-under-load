@@ -1,0 +1,10 @@
+{
+  "sink": "parquet",
+  "run_started_utc": "2026-12-02T00:46:05.751124+00:00",
+  "duration_seconds": 90.0,
+  "verified_row_count": 13714,
+  "batches_observed": 9,
+  "total_input_rows": 13714,
+  "average_input_rate_rows_per_sec": 171.4,
+  "average_processed_rate_rows_per_sec": 4789.6
+}
