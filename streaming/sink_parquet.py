@@ -115,10 +115,20 @@ def main(duration_seconds: float, trigger_seconds: float):
 
     stats = listener.summary()
 
+    # Spark's StreamingQueryListener does not reliably report numInputRows /
+    # processedRowsPerSecond for the plain (V1) Parquet file sink -- confirmed
+    # against Spark's own ProgressReporter source, see memory note. The
+    # listener-based stats above can read as all zero even when real rows
+    # were written. This is a verified fallback: batch-read the output
+    # directory back and count rows directly, independent of that listener.
+    verified_row_count = spark.read.parquet(OUTPUT_PATH).count()
+    print(f"[sink-parquet] verified row count (batch read of output): {verified_row_count}")
+
     result = {
         "sink": "parquet",
         "run_started_utc": run_started.isoformat(),
         "duration_seconds": duration_seconds,
+        "verified_row_count": verified_row_count,
         **stats,
     }
     results_dir = Path("results")
