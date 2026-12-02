@@ -1,0 +1,119 @@
+{
+  "format": "iceberg",
+  "run_started_utc": "2026-12-02T01:20:44.650179+00:00",
+  "duration_seconds": 175.0,
+  "interval_seconds": 10.0,
+  "observations": [
+    {
+      "elapsed_sec": 1.1,
+      "count": 193419,
+      "latency_sec": 1.08,
+      "error": null
+    },
+    {
+      "elapsed_sec": 10.1,
+      "count": 193419,
+      "latency_sec": 0.105,
+      "error": null
+    },
+    {
+      "elapsed_sec": 20.1,
+      "count": 197168,
+      "latency_sec": 0.095,
+      "error": null
+    },
+    {
+      "elapsed_sec": 30.1,
+      "count": 197168,
+      "latency_sec": 0.088,
+      "error": null
+    },
+    {
+      "elapsed_sec": 40.1,
+      "count": 197168,
+      "latency_sec": 0.085,
+      "error": null
+    },
+    {
+      "elapsed_sec": 50.1,
+      "count": 197168,
+      "latency_sec": 0.087,
+      "error": null
+    },
+    {
+      "elapsed_sec": 60.1,
+      "count": 197168,
+      "latency_sec": 0.081,
+      "error": null
+    },
+    {
+      "elapsed_sec": 70.1,
+      "count": 197168,
+      "latency_sec": 0.092,
+      "error": null
+    },
+    {
+      "elapsed_sec": 80.1,
+      "count": 208213,
+      "latency_sec": 0.084,
+      "error": null
+    },
+    {
+      "elapsed_sec": 90.1,
+      "count": 208213,
+      "latency_sec": 0.079,
+      "error": null
+    },
+    {
+      "elapsed_sec": 100.1,
+      "count": 208213,
+      "latency_sec": 0.076,
+      "error": null
+    },
+    {
+      "elapsed_sec": 110.1,
+      "count": 208213,
+      "latency_sec": 0.09,
+      "error": null
+    },
+    {
+      "elapsed_sec": 120.1,
+      "count": 208213,
+      "latency_sec": 0.076,
+      "error": null
+    },
+    {
+      "elapsed_sec": 130.1,
+      "count": 208213,
+      "latency_sec": 0.078,
+      "error": null
+    },
+    {
+      "elapsed_sec": 140.1,
+      "count": 219259,
+      "latency_sec": 0.076,
+      "error": null
+    },
+    {
+      "elapsed_sec": 150.1,
+      "count": 219259,
+      "latency_sec": 0.074,
+      "error": null
+    },
+    {
+      "elapsed_sec": 160.1,
+      "count": 219259,
+      "latency_sec": 0.079,
+      "error": null
+    },
+    {
+      "elapsed_sec": 170.1,
+      "count": 219259,
+      "latency_sec": 0.084,
+      "error": null
+    }
+  ],
+  "num_observations": 18,
+  "num_failures": 0,
+  "count_ever_decreased": false
+}
