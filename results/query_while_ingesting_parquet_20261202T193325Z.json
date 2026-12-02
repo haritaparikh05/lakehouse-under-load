@@ -1,0 +1,101 @@
+{
+  "format": "parquet",
+  "run_started_utc": "2026-12-02T19:33:25.123538+00:00",
+  "duration_seconds": 75.0,
+  "interval_seconds": 5.0,
+  "observations": [
+    {
+      "elapsed_sec": 1.1,
+      "count": 106985,
+      "latency_sec": 1.098,
+      "error": null
+    },
+    {
+      "elapsed_sec": 5.1,
+      "count": 108811,
+      "latency_sec": 0.135,
+      "error": null
+    },
+    {
+      "elapsed_sec": 10.1,
+      "count": 108811,
+      "latency_sec": 0.121,
+      "error": null
+    },
+    {
+      "elapsed_sec": 15.1,
+      "count": 110669,
+      "latency_sec": 0.111,
+      "error": null
+    },
+    {
+      "elapsed_sec": 20.1,
+      "count": 110669,
+      "latency_sec": 0.106,
+      "error": null
+    },
+    {
+      "elapsed_sec": 25.1,
+      "count": 112517,
+      "latency_sec": 0.114,
+      "error": null
+    },
+    {
+      "elapsed_sec": 30.1,
+      "count": 112517,
+      "latency_sec": 0.102,
+      "error": null
+    },
+    {
+      "elapsed_sec": 35.2,
+      "count": 114354,
+      "latency_sec": 0.133,
+      "error": null
+    },
+    {
+      "elapsed_sec": 40.2,
+      "count": 114354,
+      "latency_sec": 0.132,
+      "error": null
+    },
+    {
+      "elapsed_sec": 45.1,
+      "count": 116191,
+      "latency_sec": 0.103,
+      "error": null
+    },
+    {
+      "elapsed_sec": 50.1,
+      "count": 116191,
+      "latency_sec": 0.103,
+      "error": null
+    },
+    {
+      "elapsed_sec": 55.2,
+      "count": 118012,
+      "latency_sec": 0.102,
+      "error": null
+    },
+    {
+      "elapsed_sec": 60.2,
+      "count": 118012,
+      "latency_sec": 0.098,
+      "error": null
+    },
+    {
+      "elapsed_sec": 65.2,
+      "count": 119848,
+      "latency_sec": 0.1,
+      "error": null
+    },
+    {
+      "elapsed_sec": 70.2,
+      "count": 119848,
+      "latency_sec": 0.096,
+      "error": null
+    }
+  ],
+  "num_observations": 15,
+  "num_failures": 0,
+  "count_ever_decreased": false
+}
