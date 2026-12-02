@@ -38,6 +38,12 @@ def read_count(spark, fmt: str) -> int:
     if fmt == "delta":
         return spark.read.format("delta").load(DELTA_PATH).count()
     if fmt == "iceberg":
+        # Iceberg's Spark catalog caches resolved table/snapshot metadata
+        # (default 30s TTL, confirmed in Iceberg's own spark-configuration
+        # docs). A long-lived session reading the same catalog table
+        # repeatedly can see a stale snapshot; REFRESH TABLE forces Spark
+        # to drop that cached entry before each read. See memory note.
+        spark.sql(f"REFRESH TABLE {ICEBERG_TABLE}")
         return spark.table(ICEBERG_TABLE).count()
     raise ValueError(f"unknown format: {fmt}")
 
