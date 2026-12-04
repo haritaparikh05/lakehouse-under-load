@@ -50,3 +50,23 @@ class Bid:
 
     def to_dict(self) -> dict:
         return asdict(self)
+
+
+@dataclass
+class BidCorrection:
+    """Not part of canonical Nexmark -- Bid has no id in Beam's reference
+    model, so this project's Step 9 stress test targets a prior bid by the
+    (auction, bidder, date_time) triple it was originally sent with, which
+    is unique in this generator's single-process synthetic stream. This is
+    a deliberate, documented deviation, same as the sessionization query.
+    """
+
+    target_auction: int
+    target_bidder: int
+    target_date_time: int  # identifies which prior Bid this corrects
+    correction_type: str  # "update" or "retract"
+    new_price: Optional[int]  # set only for "update"; None for "retract"
+    date_time: int  # epoch millis, when the correction itself was issued
+
+    def to_dict(self) -> dict:
+        return asdict(self)
