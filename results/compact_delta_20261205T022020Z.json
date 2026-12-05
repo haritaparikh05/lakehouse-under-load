@@ -1,0 +1,47 @@
+{
+  "job": "compact_delta",
+  "run_started_utc": "2026-12-05T02:20:20.772775+00:00",
+  "duration_seconds": 90.0,
+  "interval_seconds": 15.0,
+  "optimize_runs": 6,
+  "total_conflicts_hit": 1,
+  "failed_runs": 0,
+  "runs": [
+    {
+      "run": 1,
+      "success": true,
+      "conflicts_hit": 0,
+      "duration_sec": 4.4
+    },
+    {
+      "run": 2,
+      "success": true,
+      "conflicts_hit": 1,
+      "duration_sec": 2.6
+    },
+    {
+      "run": 3,
+      "success": true,
+      "conflicts_hit": 0,
+      "duration_sec": 1.5
+    },
+    {
+      "run": 4,
+      "success": true,
+      "conflicts_hit": 0,
+      "duration_sec": 1.4
+    },
+    {
+      "run": 5,
+      "success": true,
+      "conflicts_hit": 0,
+      "duration_sec": 0.6
+    },
+    {
+      "run": 6,
+      "success": true,
+      "conflicts_hit": 0,
+      "duration_sec": 0.9
+    }
+  ]
+}
