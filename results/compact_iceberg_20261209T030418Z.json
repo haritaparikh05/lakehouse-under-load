@@ -1,0 +1,61 @@
+{
+  "job": "compact_iceberg",
+  "run_started_utc": "2026-12-09T03:04:18.585408+00:00",
+  "duration_seconds": 110.0,
+  "interval_seconds": 20.0,
+  "rewrite_runs": 6,
+  "total_conflicts_hit": 0,
+  "failed_runs": 0,
+  "total_rewritten_data_files": 4,
+  "runs_that_rewrote_nothing": 5,
+  "runs": [
+    {
+      "run": 1,
+      "success": true,
+      "conflicts_hit": 0,
+      "rewritten_data_files_count": 4,
+      "added_data_files_count": 1,
+      "duration_sec": 1.7
+    },
+    {
+      "run": 2,
+      "success": true,
+      "conflicts_hit": 0,
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "duration_sec": 0.1
+    },
+    {
+      "run": 3,
+      "success": true,
+      "conflicts_hit": 0,
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "duration_sec": 0.1
+    },
+    {
+      "run": 4,
+      "success": true,
+      "conflicts_hit": 0,
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "duration_sec": 0.1
+    },
+    {
+      "run": 5,
+      "success": true,
+      "conflicts_hit": 0,
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "duration_sec": 0.1
+    },
+    {
+      "run": 6,
+      "success": true,
+      "conflicts_hit": 0,
+      "rewritten_data_files_count": 0,
+      "added_data_files_count": 0,
+      "duration_sec": 0.0
+    }
+  ]
+}
