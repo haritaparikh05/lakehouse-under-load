@@ -15,6 +15,16 @@ concurrent MERGE or append -- Iceberg's optimistic concurrency throws a
 CommitFailedException in that case, which this retries on, logging every
 conflict rather than treating one failed attempt as fatal.
 
+rewrite_data_files defaults to skipping any file group with fewer than
+5 candidate files (min-input-files), so with light, steady correction
+traffic it can silently do nothing on most calls -- a "success, no
+conflict" result that would actually just mean "nothing was attempted."
+This script passes min-input-files=1 to force a real rewrite attempt
+every call, and captures the procedure's own result row
+(rewritten_data_files_count / added_data_files_count) so a run that did
+nothing is visible as such, not indistinguishable from a clean no-conflict
+rewrite.
+
 Run with:
     python -m streaming.compact_iceberg --duration 90 --interval 20
 """
@@ -33,10 +43,17 @@ MAX_RETRIES_PER_RUN = 5
 def run_rewrite_with_retry(spark, run_number: int) -> dict:
     attempt = 0
     conflicts = 0
+    rewritten_files = 0
+    added_files = 0
     start = time.monotonic()
     while True:
         try:
-            spark.sql(f"CALL local.system.rewrite_data_files(table => '{TABLE_IDENTIFIER}')")
+            rows = spark.sql(
+                f"CALL local.system.rewrite_data_files(table => '{TABLE_IDENTIFIER}', "
+                f"options => map('min-input-files', '1'))"
+            ).collect()
+            rewritten_files = sum(r["rewritten_data_files_count"] for r in rows)
+            added_files = sum(r["added_data_files_count"] for r in rows)
             success = True
             break
         except Exception as exc:  # noqa: BLE001 -- deliberately capturing OCC conflicts as data
@@ -52,8 +69,18 @@ def run_rewrite_with_retry(spark, run_number: int) -> dict:
                 break
             time.sleep(0.5 * attempt)
     duration = time.monotonic() - start
-    print(f"[compact-iceberg] run {run_number}: success={success}, conflicts={conflicts}, {duration:.1f}s")
-    return {"run": run_number, "success": success, "conflicts_hit": conflicts, "duration_sec": round(duration, 1)}
+    print(
+        f"[compact-iceberg] run {run_number}: success={success}, conflicts={conflicts}, "
+        f"rewrote {rewritten_files} file(s) into {added_files}, {duration:.1f}s"
+    )
+    return {
+        "run": run_number,
+        "success": success,
+        "conflicts_hit": conflicts,
+        "rewritten_data_files_count": rewritten_files,
+        "added_data_files_count": added_files,
+        "duration_sec": round(duration, 1),
+    }
 
 
 def main(duration_seconds: float, interval_seconds: float):
@@ -74,10 +101,14 @@ def main(duration_seconds: float, interval_seconds: float):
 
     total_conflicts = sum(r["conflicts_hit"] for r in runs)
     failed_runs = sum(1 for r in runs if not r["success"])
+    total_rewritten_files = sum(r["rewritten_data_files_count"] for r in runs)
+    runs_that_rewrote_nothing = sum(1 for r in runs if r["success"] and r["rewritten_data_files_count"] == 0)
     print("---- compact-iceberg summary ----")
     print(f"rewrite runs: {len(runs)}")
     print(f"total conflicts hit: {total_conflicts}")
     print(f"runs that never succeeded: {failed_runs}")
+    print(f"total files rewritten across all runs: {total_rewritten_files}")
+    print(f"runs that rewrote nothing (no candidate files, not a conflict): {runs_that_rewrote_nothing}")
 
     result = {
         "job": "compact_iceberg",
@@ -87,6 +118,8 @@ def main(duration_seconds: float, interval_seconds: float):
         "rewrite_runs": len(runs),
         "total_conflicts_hit": total_conflicts,
         "failed_runs": failed_runs,
+        "total_rewritten_data_files": total_rewritten_files,
+        "runs_that_rewrote_nothing": runs_that_rewrote_nothing,
         "runs": runs,
     }
     results_dir = Path("results")
