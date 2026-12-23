@@ -1,0 +1,40 @@
+{
+  "format": "delta",
+  "run_started_utc": "2026-12-23T00:21:23.168320+00:00",
+  "row_count": 302316,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "not_null",
+      "columns": [
+        "auction",
+        "bidder",
+        "price",
+        "date_time"
+      ],
+      "passed": true,
+      "violation_count": 0,
+      "violations_by_column": {},
+      "sample_violations": []
+    },
+    {
+      "check": "positive",
+      "column": "price",
+      "passed": true,
+      "violation_count": 0,
+      "sample_violations": []
+    },
+    {
+      "check": "unique",
+      "key_columns": [
+        "auction",
+        "bidder",
+        "date_time"
+      ],
+      "passed": true,
+      "violation_count": 0,
+      "duplicate_key_count": 0,
+      "sample_violations": []
+    }
+  ]
+}
